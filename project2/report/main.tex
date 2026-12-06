@@ -1,0 +1,158 @@
+% ============================================================
+%  深圳大学实验报告模板（SZU Experiment Report Template）
+% This template can be modified according to the specific requirements of your experiment or project.
+% Produced by: Chao Fan and Kewei Ou, AI School of SZU
+% ============================================================
+
+\documentclass[a4paper,12pt]{article}
+
+% ----------------------------
+% 中文与字体支持
+% ----------------------------
+\usepackage{fontspec}    % 字体支持
+\usepackage{xeCJK}       % 中文字体支持
+\setCJKmainfont{Noto Serif CJK SC} % 设置中文字体（Overleaf自带Noto字体）
+
+% ----------------------------
+% 页面设置与常用宏包
+% ----------------------------
+\usepackage{geometry}    % 页面边距控制
+\geometry{left=1in, right=1in, top=1in, bottom=1in}
+
+\usepackage{longtable}   % 支持长表格
+\usepackage{graphicx}    % 插入图片
+\usepackage{fancyhdr}    % 页眉页脚控制
+\usepackage{tikz}        % 绘制框线等图形
+\usetikzlibrary{calc}    % 坐标计算
+\usepackage{verbatim}    % 显示代码块
+\usepackage{float}       % 控制图片浮动位置（[H]参数）
+\usepackage[hidelinks]{hyperref}
+
+% ----------------------------
+% 页眉页脚设置
+% ----------------------------
+% \pagestyle{fancy}
+\fancyhf{} % 清空默认页眉页脚
+% \fancyhead[L]{深圳大学实验报告} % 左侧页眉文字
+\fancyhead[C]{} % 中间空
+\fancyhead[R]{} % 右侧空
+
+% ============================================================
+%                      文档开始
+% ============================================================
+
+\begin{document}
+
+% ============================================================
+% 封面页
+% ============================================================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    \Huge{\textbf{深 \ 圳 \ 大 \ 学 \ 实 \ 验  \ 报 \ 告}}\\[1.5cm]
+    
+    {\Large\textbf{课程名称}\quad\underline{\makebox[8cm][c]{Python程序设计}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{项目名称}}
+\underline{\makebox[8cm][c]{鸢尾花分类器可视化}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{学 \quad \quad 院}}
+\underline{\makebox[8cm][c]{人工智能学院}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{专 \quad \quad 业}}
+\underline{\makebox[8cm][c]{人工智能专业}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{指导教师}}
+\underline{\makebox[8cm][c]{樊超}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{报 \quad 告 \quad 人}}
+\underline{\makebox[3cm][c]{司海颐}}
+\hspace{0.5cm}
+\textbf{学号}
+\underline{\makebox[3cm][c]{2025681024}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{实验时间}}
+\underline{\makebox[8cm][c]{待填写}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{提交时间}}
+\underline{\makebox[8cm][c]{待填写}}}\\[1.5cm]
+
+    \vfill
+    \Large{\textbf{教务处制}}
+\end{titlepage}
+
+\newpage
+
+% ============================================================
+% 正文部分
+% ============================================================
+% Experiment Objectives
+
+
+\section{Objectives}
+使用 Matplotlib 完成鸢尾花分类器的可视化：比较逻辑回归和随机森林的二维决策区域及各类别概率，绘制二分类模型的三维决策平面和概率分布，并通过保存的参数回放学习过程。代码与结果见
+\href{https://github.com/sihaiyi111/python-homework-2026/tree/main/project2}{Project 2 GitHub}。
+
+\section{Overview}
+使用 scikit-learn 自带的 Iris 数据集。二维实验输入花瓣长度和花瓣宽度，单位均为 cm。按照固定随机种子 42 分层划分 105 个训练样本和 45 个验证样本，只在训练集上拟合标准化器，再将相同变换用于验证样本和网格点。两个分类器共用数据划分、坐标范围及验证集。
+
+三维实验选取 versicolor 和 virginica 两类共 100 个样本，按萼片宽度、花瓣长度、花瓣宽度的顺序作为输入，在原始单位下拟合逻辑回归。这里使用全部 100 个样本拟合，只展示模型几何，不作为独立验证结果。
+
+\section{Implementations}
+\begin{enumerate}
+\item \textbf{二维区域与概率。}用 \texttt{meshgrid} 生成形状为 \(120\times160\) 的坐标网格，将预测类别用 \texttt{contourf} 画成背景，叠加真实样本散点。概率数组的形状为 \(120\times160\times3\)，最后一维依次对应 setosa、versicolor、virginica。每类单独画一幅概率图，统一使用 0--1 的色标。
+\item \textbf{三维平面与概率。}令三个输入为 \(x,y,z\)，二分类分数为 \(s=w_0x+w_1y+w_2z+b\)。逻辑回归在 \(s=0\) 时有 \(P(\mathrm{virginica})=0.5\)，因此当 \(w_2\ne0\) 时，平面可写为
+\[
+z=-\frac{w_0x+w_1y+b}{w_2}.
+\]
+用 \texttt{plot\_surface} 画平面并叠加两类样本。概率图则在三个特征范围内各取 12 个点，组成 \(12^3=1728\) 个合成输入；用 \texttt{ravel} 和 \texttt{column\_stack} 整理为 \((1728,3)\)，预测后按 virginica 概率着色。这些网格点不是新增观测样本。
+\item \textbf{Task 4：保存状态回放。}用 \texttt{animate\_training.py} 读取老师提供的 301 轮权重和偏置；每隔 10 轮计算标准化网格的分数 \(X_{grid}W+b\)，取最大分数对应的类别并更新图像，生成 31 帧 GIF。标题显示历史文件中的验证准确率。该过程不重新训练，也不是随机森林的学习过程。
+\end{enumerate}
+
+\newpage
+\section{Results}
+运行 \texttt{python main.py --completed} 后，六次绘图调用均完成，输出 \texttt{Unfinished plotting calls: 0}。这表示绘图程序成功执行，图形含义还需结合坐标、类别和颜色检查。
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+分类器 & 验证正确数/样本数 & 验证准确率\\\hline
+逻辑回归 & 41/45 & 91.11\%\\
+随机森林 & 43/45 & 95.56\%\\\hline
+\end{tabular}
+\end{center}
+随机森林在本次固定划分上多预测正确 2 个样本；一次划分不足以说明它在所有数据上都更好。区域图叠加了全部 150 个观测样本，不能把图中所有点当成验证样本。
+\begin{figure}[H]
+\centering
+\includegraphics[width=.48\linewidth]{figs/logistic_regions.png}
+\includegraphics[width=.48\linewidth]{figs/forest_regions.png}
+\caption{左为逻辑回归，右为随机森林。背景表示预测类别，散点表示真实类别；横轴为花瓣长度，纵轴为花瓣宽度，单位 cm。}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.90\linewidth]{figs/logistic_probabilities.png}\\
+\includegraphics[width=.90\linewidth]{figs/forest_probabilities.png}
+\caption{上为逻辑回归，下为随机森林；每行依次为三种花的预测概率，色标统一为 0--1。}
+\end{figure}
+
+\newpage
+\begin{figure}[H]
+\centering
+\includegraphics[width=.48\linewidth]{figs/boundary_3d.png}
+\includegraphics[width=.48\linewidth]{figs/probability_3d.png}
+\caption{左：两类观测样本与概率为 0.5 的决策平面。右：合成网格点的 virginica 概率，颜色从低概率过渡到高概率。三个坐标轴均为实际特征，单位 cm。}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figs/learning_snapshots.png}
+\caption{Task 4 动画的第 0、100、300 轮截图。完整动画保存为 learning\_animation.gif，可观察决策区域随参数变化的过程；第 300 轮历史验证准确率为 91.11\%。}
+\end{figure}
+
+\section{Discussion}
+逻辑回归的概率在空间中连续变化，二维决策边界较规则；随机森林的预测区域由树的划分组合形成，呈现较明显的阶梯状边界。setosa 在所选花瓣特征下较容易区分，versicolor 与 virginica 的部分样本相互接近，边界附近更容易出现类别混淆。概率颜色表示模型预测，不等于这些区域有同样密集的真实数据，也不保证概率已校准。
+
+实现时遇到了颜色字符串缺少井号，以及 \texttt{linspace}、\texttt{set\_xlabel}、\texttt{label} 等拼写错误。修正后程序成功生成六幅图。三维概率散点会相互遮挡，后续可加入固定特征值的切片；对于模型性能，可进一步采用交叉验证和混淆矩阵，而不能只依据本次准确率排序。动画使用已保存参数，适合观察边界变化，但不代表重新训练的耗时或性能测试。
+
+\subsection{个人贡献与辅助说明}
+我逐步完成四个核心绘图函数，学习了网格生成、数组展开、类别概率和决策平面的含义，并运行程序检查输出。使用 Codex 辅助解释公式和参数、修正拼写问题、整理动画脚本与实验报告。Task 4 通过单独的动画脚本完成，\texttt{tasks.py} 中的可选 \texttt{draw\_frame} 接口未使用。
+
+\end{document}
