@@ -31,23 +31,23 @@ def main():
     for index, (axis, row) in enumerate(zip(axes, result['results'])):
         with Image.open(rows[row['id']]['img']) as image:
             axis.imshow(image)
-        axis.set_title(f'Rank {index + 1} | cosine {row["score"]:.4f}', fontsize=10)
+        axis.set_title(f'Rank {index + 1} | cosine {row["score"]:.4f}', fontsize=12)
         axis.axis('off')
     figure.savefig(figures / 'retrieval.png', dpi=160)
-    top = result['scores'][:10]
-    figure = Figure(figsize=(10, 3.2), layout='constrained')
+    top = result['scores'][:5]
+    figure = Figure(figsize=(8, 2.1), layout='constrained')
     FigureCanvasAgg(figure)
     axis = figure.subplots()
     values = [r['score'] for r in top]
-    axis.barh(range(10), values, color=['#444'] + ['#ccc'] * 9)
-    axis.set_yticks(range(10), [str(i + 1) + '. ' + textwrap.shorten(r['text'], width=42, placeholder='...')
-                              for i, r in enumerate(top)], fontsize=8)
+    axis.barh(range(5), values, color=['#444'] + ['#ccc'] * 4)
+    axis.set_yticks(range(5), [str(i + 1) + '. ' + textwrap.shorten(r['text'], width=36, placeholder='...')
+                              for i, r in enumerate(top)], fontsize=10)
     axis.invert_yaxis()
     axis.set(xlim=(0, max(values) + .1), xlabel='Cosine similarity (not probability)')
     axis.set_axisbelow(True)
     axis.grid(axis='x', color='#eee')
     for i, value in enumerate(values):
-        axis.text(value + .008, i, f'{value:.4f}', va='center', fontsize=8)
+        axis.text(value + .008, i, f'{value:.4f}', va='center', fontsize=9)
     for spine in axis.spines.values():
         spine.set_visible(False)
     figure.savefig(figures / 'scores.png', dpi=160)
