@@ -1,0 +1,112 @@
+% Adapted from the supplied Shenzhen University experiment report template.
+% Template authors: Chao Fan and Kewei Ou, AI School of SZU.
+% Overleaf: choose XeLaTeX. Four pages including the cover.
+\documentclass[a4paper,12pt]{article}
+\usepackage{fontspec,xeCJK}
+\IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}{\setCJKmainfont{SimSun}}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,amsmath,booktabs,float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.8em}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\renewcommand{\baselinestretch}{1.13}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\Huge\bfseries 深\ 圳\ 大\ 学\ 实\ 验\ 报\ 告\par}
+\vspace{1.5cm}
+{\Large
+\begin{tabular}{ll}
+\textbf{课程名称} & \underline{\makebox[8cm]{Python程序设计}}\\[.5cm]
+\textbf{项目名称} & \underline{\makebox[8cm]{多模态图文检索系统}}\\[.5cm]
+\textbf{学\qquad 院} & \underline{\makebox[8cm]{人工智能学院}}\\[.5cm]
+\textbf{专\qquad 业} & \underline{\makebox[8cm]{人工智能专业}}\\[.5cm]
+\textbf{指导教师} & \underline{\makebox[8cm]{樊超}}\\[.5cm]
+\textbf{报告人} & \underline{\makebox[8cm]{司海颐}}\\[.5cm]
+\textbf{学\qquad 号} & \underline{\makebox[8cm]{2025681024}}\\[.5cm]
+\textbf{实验时间} & \underline{\makebox[8cm]{2026.12.20}}\\[.5cm]
+\textbf{提交时间} & \underline{\makebox[8cm]{\ }}
+\end{tabular}}
+\vfill
+{\Large\bfseries 教务处制}
+\end{titlepage}
+
+\section{Objectives}
+使用 NumPy 完成 OpenCLIP ViT-B-32 的图像编码、文本编码、相似度与对称对比损失计算；将编码器接入 FastAPI 网页，支持文字搜索图片、上传图片搜索描述，并用 Matplotlib 展示候选分数。代码、运行说明及本报告源码见
+\href{https://github.com/sihaiyi111/python-homework-2026/tree/main/finalproject}{GitHub：python-homework-2026/finalproject}。
+
+\section{Overview}
+实验使用课程提供的完整 \code{openclip.npz} 权重，不重新训练或微调。模型按 CLIP 的共享表示思路\textsuperscript{[1]}，分别将图像和文本编码为单位长度的 512 维向量。图像输入形状为 $[B,3,224,224]$；文本经原有 BPE 分词器处理为 $[B,77]$。
+
+图库包含课程示例 10 对及 Flickr8k 子集 60 对，共 70 对。后者从官方 test 文件列表按名称排序后等间隔选取，保留每图五条英文描述，使用第一条生成文本特征。数据来自 GitHub 镜像\textsuperscript{[2]}，不是自行拍摄或标注；本实验也未用这 60 张图片训练模型。程序支持继续上传图片和描述。
+
+\section{Implementations}
+\begin{enumerate}
+\item \textbf{图像编码。}将图片拆为 49 个 $32\times32$ patch，每个展平为 3072 维并投影到 768 维；加入 CLS 和位置向量，经过 12 层 Transformer，提取 CLS，经 LayerNorm、投影和 L2 归一化得到 $[B,512]$。
+\item \textbf{文本编码。}词向量与位置向量相加后经过 12 层因果 Transformer，每个 token 只能关注自己和之前的位置，不额外使用 padding mask。LayerNorm 后，逐条查找第一个 EOT（49407），提取对应向量，堆叠成 $[B,512]$，右乘未转置的文本投影矩阵并归一化。
+\item \textbf{相似度与损失。}单位向量的余弦相似度为 $S=IT^{\mathsf T}$；乘以 $\exp(\mathrm{logit\_scale})$ 得到 logits。批次中第 $i$ 张图片与第 $i$ 条描述配对，因此正确分数位于对角线。对两个检索方向分别计算交叉熵再取平均：
+\[
+\mathcal L=\frac{\operatorname{CE}(Z,y)+\operatorname{CE}(Z^{\mathsf T},y)}2,
+\qquad Z=e^{\mathrm{logit\_scale}}S,\quad y_i=i.
+\]
+每行先减去最大值 $m_i$，再按 $\log\sum_j e^{Z_{ij}-m_i}-(Z_{ii}-m_i)$ 计算单行损失，避免指数溢出。
+\end{enumerate}
+
+\newpage
+\section{Results}
+\subsection*{参考检查与应用功能}
+运行 \code{python -B test.py --check}，图像及文本输出均通过教师 FP32 参考核对（\code{rtol=5e-4}，\code{atol=5e-5}），对称损失为 $1.2921942248535493\times10^{-5}$。损失检查仅判断其有限且非负，未与独立损失参考值核对。
+\begin{center}\small
+\begin{tabular}{p{6cm}p{7cm}}
+\toprule 检查项目 & 实际结果\\\midrule
+课程精选检索案例（10 个候选） & 文搜图 5/5，图搜文 5/5\\
+网页接口集成检查（临时图库） & 十例排名及 PNG 图表通过；错误输入、上传与重新加载后双向搜索通过\\
+扩展图库快照 & 70 个唯一 ID；两组特征均为 $[70,512]$，数值有限，向量长度约为 1\\
+扩展图库功能检查（70 个候选） & 文字查询、图片查询和分数图生成通过\\\bottomrule
+\end{tabular}\end{center}
+\textbf{十例全通过只针对课程给定的十候选检查，不是完整数据集准确率。}扩展图库目前验证了功能和数据完整性，未统计其 Recall@K 或平均排名。
+
+\subsection*{70 候选上的文字检索示例}
+输入 \code{a dog playing outside}，系统在全部 70 条记录中计算相似度并排序。图~\ref{fig:retrieval} 展示前三项真实返回图片，均来自 Flickr8k；图~\ref{fig:scores} 展示前十项分数。该例用于解释检索行为，不代表总体性能。
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{figures/retrieval.png}
+\caption{同一查询的前三项返回图片与实际余弦分数；来源：Flickr8k 子集。}\label{fig:retrieval}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=.96\linewidth]{figures/scores.png}
+\caption{70 个候选中的前十项；深灰为第一名。分数不是概率，网页可展开查看全部候选。}\label{fig:scores}
+\end{figure}
+
+\newpage
+\section{System and Reproduction}
+\code{gallery.py} 将路径、描述、来源和 ID 序列化为 JSON 字符串，与两组 NumPy 特征一起存入 \code{gallery.npz}。新增图片写入本地文件，快照通过临时文件替换保存；重启后读取已存特征，不必重复编码整个图库。图库向量由实际编码器计算，不使用教师参考向量替代。
+
+\code{app.py} 提供文字查询、图片查询、图库列表和添加记录接口。文字查询与图库图像向量比较，图片查询与图库文本向量比较，均按分数降序返回。Matplotlib 生成每条候选的分数柱状图。\code{web/index.html} 提供搜索切换、图片预览、结果卡片及上传表单。界面使用白底、灰色细边框，减少装饰，保留描述和分数。
+
+本次环境为 Windows、Python 3.14.0、NumPy 2.5.5、Pillow 13.0.0、Matplotlib 3.10.8、FastAPI 0.168.3、Uvicorn 0.58.0，使用 CPU。在课程完整发放包目录放入仓库中的代码，保留原有模型权重与 \code{demo\_data/}，运行：
+\begin{verbatim}
+python -m pip install -r requirements-web.txt
+python -B test.py --check
+python -B download_flickr8k.py
+python -B import_flickr8k.py
+python -m uvicorn app:app --host 127.0.0.1 --port 8000
+\end{verbatim}
+浏览器访问 \url{http://127.0.0.1:8000/}。首次下载并导入后不必重复执行中间两条；导入时停止服务，完成后再启动。接口检查见 \code{check\_web.py}（需额外安装 \code{httpx}）。仓库不包含大体积课程权重及 Flickr8k 原图，下载和补齐材料的方法见 README。
+
+\section{Discussion}
+实现过程中重点区分了 token 编号、token 位置和 token 特征：EOT 的编号固定，但其输出向量随上下文变化；\code{np.stack} 为多个向量新增批次轴；\code{sum(axis=1)} 对每个查询的候选求和。投影矩阵即使为方阵，错误转置也可能在不报维度错误的情况下改变结果。网页上传区曾因行内标签布局导致边框错位，改为块级布局后已在浏览器核对。
+
+当前使用英文模型与每图一条索引描述，长文本会按原分词器规则截断。图搜文返回已有描述，不生成新描述；余弦分数也不表示匹配概率。后续可用五条描述进行多正例检索评估，报告 Recall@1/5/10，并在固定候选规模下比较结果。
+
+\subsection*{辅助说明}
+实验过程中使用 Codex 辅助概念理解、应用开发、调试及报告整理。模型权重、原预处理及参考数据由课程提供。
+
+\small
+\noindent [1] Radford et al. \textit{Learning Transferable Visual Models From Natural Language Supervision}. ICML, 2021. \url{https://proceedings.mlr.press/v139/radford21a.html}\\
+\noindent [2] Flickr8k 数据镜像与使用声明：\url{https://github.com/jbrownlee/Datasets/releases/tag/Flickr8k}；本地保存原始声明。\\
+\noindent [3] 课程材料：\textit{04-Final-Multimodal-Retrieval}，第 1--4 页；学生包 README 与各模块 Step 注释。
+\end{document}

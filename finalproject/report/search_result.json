@@ -1,0 +1,519 @@
+{
+  "query": "a dog playing outside",
+  "count": 70,
+  "results": [
+    {
+      "id": "flickr8k_2953015871_cae796b6e7",
+      "text": "A black and tan dog rolls on his back in a field .",
+      "source": "flickr8k",
+      "score": 0.7110176086425781,
+      "image_url": "/api/images/flickr8k_2953015871_cae796b6e7"
+    },
+    {
+      "id": "flickr8k_1674612291_7154c5ab61",
+      "text": "A dog is jumping to catch a Frisbee and casts a perfect shadow .",
+      "source": "flickr8k",
+      "score": 0.6951366662979126,
+      "image_url": "/api/images/flickr8k_1674612291_7154c5ab61"
+    },
+    {
+      "id": "flickr8k_2495931537_9b8d4474b6",
+      "text": "A brown dog is sniffing a white dog that is lying on the floor .",
+      "source": "flickr8k",
+      "score": 0.6840589046478271,
+      "image_url": "/api/images/flickr8k_2495931537_9b8d4474b6"
+    }
+  ],
+  "scores": [
+    {
+      "id": "flickr8k_2953015871_cae796b6e7",
+      "text": "A black and tan dog rolls on his back in a field .",
+      "source": "flickr8k",
+      "score": 0.7110176086425781,
+      "image_url": "/api/images/flickr8k_2953015871_cae796b6e7"
+    },
+    {
+      "id": "flickr8k_1674612291_7154c5ab61",
+      "text": "A dog is jumping to catch a Frisbee and casts a perfect shadow .",
+      "source": "flickr8k",
+      "score": 0.6951366662979126,
+      "image_url": "/api/images/flickr8k_1674612291_7154c5ab61"
+    },
+    {
+      "id": "flickr8k_2495931537_9b8d4474b6",
+      "text": "A brown dog is sniffing a white dog that is lying on the floor .",
+      "source": "flickr8k",
+      "score": 0.6840589046478271,
+      "image_url": "/api/images/flickr8k_2495931537_9b8d4474b6"
+    },
+    {
+      "id": "flickr8k_447111935_5af98563e3",
+      "text": "The two greyhound dogs wearing sweaters are playing in the grass .",
+      "source": "flickr8k",
+      "score": 0.664695143699646,
+      "image_url": "/api/images/flickr8k_447111935_5af98563e3"
+    },
+    {
+      "id": "flickr8k_2870875612_2cbb9e4a3c",
+      "text": "A dog swimming along the ocean with a bark in its mouth .",
+      "source": "flickr8k",
+      "score": 0.6359173655509949,
+      "image_url": "/api/images/flickr8k_2870875612_2cbb9e4a3c"
+    },
+    {
+      "id": "flickr8k_3192266178_f9bf5d3dba",
+      "text": "A dog is jumping up at a man wearing a search and rescue jacket .",
+      "source": "flickr8k",
+      "score": 0.6319698095321655,
+      "image_url": "/api/images/flickr8k_3192266178_f9bf5d3dba"
+    },
+    {
+      "id": "n24_017ea726-ccc3-5ace-840d-11dac408bbea",
+      "text": "A panda relaxing at the Chengdu Research Base of Giant Panda Breeding. In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+      "source": "demo",
+      "score": 0.6295356750488281,
+      "image_url": "/api/images/n24_017ea726-ccc3-5ace-840d-11dac408bbea"
+    },
+    {
+      "id": "flickr8k_3585487286_ef9a8d4c56",
+      "text": "Two collies are barking as they play on the edge of the ocean",
+      "source": "flickr8k",
+      "score": 0.6162835955619812,
+      "image_url": "/api/images/flickr8k_3585487286_ef9a8d4c56"
+    },
+    {
+      "id": "flickr8k_2120411340_104eb610b1",
+      "text": "A dog and a cow are on a rocky slope .",
+      "source": "flickr8k",
+      "score": 0.6125708222389221,
+      "image_url": "/api/images/flickr8k_2120411340_104eb610b1"
+    },
+    {
+      "id": "flickr8k_3729525173_7f984ed776",
+      "text": "A lady sitting on a front porch reading a book .",
+      "source": "flickr8k",
+      "score": 0.6121117472648621,
+      "image_url": "/api/images/flickr8k_3729525173_7f984ed776"
+    },
+    {
+      "id": "flickr8k_3453259666_9ecaa8bb4b",
+      "text": "two children are playing on a swing made out of a tire .",
+      "source": "flickr8k",
+      "score": 0.6020524501800537,
+      "image_url": "/api/images/flickr8k_3453259666_9ecaa8bb4b"
+    },
+    {
+      "id": "flickr8k_300550441_f44ec3701a",
+      "text": "A woman in a skirt walks down a path .",
+      "source": "flickr8k",
+      "score": 0.6003372669219971,
+      "image_url": "/api/images/flickr8k_300550441_f44ec3701a"
+    },
+    {
+      "id": "flickr8k_791338571_7f38510bf7",
+      "text": "A bull stands in a field , next to a red car .",
+      "source": "flickr8k",
+      "score": 0.6002059578895569,
+      "image_url": "/api/images/flickr8k_791338571_7f38510bf7"
+    },
+    {
+      "id": "flickr8k_2830869109_c4e403eae6",
+      "text": "A boy and girl playing with buckets in a lawn sprinkler",
+      "source": "flickr8k",
+      "score": 0.5998404622077942,
+      "image_url": "/api/images/flickr8k_2830869109_c4e403eae6"
+    },
+    {
+      "id": "flickr8k_3641022607_e7a5455d6c",
+      "text": "A kite surfer begins to fall in the ocean .",
+      "source": "flickr8k",
+      "score": 0.5995442867279053,
+      "image_url": "/api/images/flickr8k_3641022607_e7a5455d6c"
+    },
+    {
+      "id": "flickr8k_3255482333_5bcee79f7e",
+      "text": "A man is skiing down a mountain .",
+      "source": "flickr8k",
+      "score": 0.5987046957015991,
+      "image_url": "/api/images/flickr8k_3255482333_5bcee79f7e"
+    },
+    {
+      "id": "flickr8k_534875358_6ea30d3091",
+      "text": "A blonde woman wearing a green shirt and blue jeans walks away .",
+      "source": "flickr8k",
+      "score": 0.5974022746086121,
+      "image_url": "/api/images/flickr8k_534875358_6ea30d3091"
+    },
+    {
+      "id": "flickr8k_1404832008_68e432665b",
+      "text": "a man in a harness being dragged across the water",
+      "source": "flickr8k",
+      "score": 0.596716046333313,
+      "image_url": "/api/images/flickr8k_1404832008_68e432665b"
+    },
+    {
+      "id": "flickr8k_3234401637_84e0d14414",
+      "text": "Two bicycle riders in twilight on the shore .",
+      "source": "flickr8k",
+      "score": 0.5965015888214111,
+      "image_url": "/api/images/flickr8k_3234401637_84e0d14414"
+    },
+    {
+      "id": "flickr8k_2285570521_05015cbf4b",
+      "text": "A cross-country skier has left a trail behind him as he makes his way through the snow .",
+      "source": "flickr8k",
+      "score": 0.5963097810745239,
+      "image_url": "/api/images/flickr8k_2285570521_05015cbf4b"
+    },
+    {
+      "id": "flickr8k_3605676864_0fb491267e",
+      "text": "A boy with a beach ball behind him playing in a pool",
+      "source": "flickr8k",
+      "score": 0.5898607969284058,
+      "image_url": "/api/images/flickr8k_3605676864_0fb491267e"
+    },
+    {
+      "id": "flickr8k_2194286203_5dc620006a",
+      "text": "A little girl and boy play in the sand on the beach .",
+      "source": "flickr8k",
+      "score": 0.5827445983886719,
+      "image_url": "/api/images/flickr8k_2194286203_5dc620006a"
+    },
+    {
+      "id": "flickr8k_3138399980_d6ab8b2272",
+      "text": "A person in an orange shirt reaching up .",
+      "source": "flickr8k",
+      "score": 0.5820105075836182,
+      "image_url": "/api/images/flickr8k_3138399980_d6ab8b2272"
+    },
+    {
+      "id": "flickr8k_2431470169_0eeba7d602",
+      "text": "A man sitting at an outside table , eating lunch , marking on a paper .",
+      "source": "flickr8k",
+      "score": 0.5811097621917725,
+      "image_url": "/api/images/flickr8k_2431470169_0eeba7d602"
+    },
+    {
+      "id": "flickr8k_2533642917_a5eace85e6",
+      "text": "A boy in a bathing suit stands in water .",
+      "source": "flickr8k",
+      "score": 0.5809890031814575,
+      "image_url": "/api/images/flickr8k_2533642917_a5eace85e6"
+    },
+    {
+      "id": "flickr8k_3328646934_5cca4cebce",
+      "text": "A blond boy slides down a sand dune on a skateboard with no wheels .",
+      "source": "flickr8k",
+      "score": 0.5793710350990295,
+      "image_url": "/api/images/flickr8k_3328646934_5cca4cebce"
+    },
+    {
+      "id": "flickr8k_191003285_edd8d0cf58",
+      "text": "A man and a girl sit on the ground and eat .",
+      "source": "flickr8k",
+      "score": 0.5777961015701294,
+      "image_url": "/api/images/flickr8k_191003285_edd8d0cf58"
+    },
+    {
+      "id": "flickr8k_3072114570_e1c0127529",
+      "text": "A boy on a bicycle rides with his little brother in a child 's seat , which is tipping .",
+      "source": "flickr8k",
+      "score": 0.5719937682151794,
+      "image_url": "/api/images/flickr8k_3072114570_e1c0127529"
+    },
+    {
+      "id": "flickr8k_1056338697_4f7d7ce270",
+      "text": "A blond woman in a blue shirt appears to wait for a ride .",
+      "source": "flickr8k",
+      "score": 0.5688785910606384,
+      "image_url": "/api/images/flickr8k_1056338697_4f7d7ce270"
+    },
+    {
+      "id": "n24_0765c4df-9090-5263-89d6-609b7c035f9d",
+      "text": "Migratory dunlins flying over a field flooded as part of the Nature Conservancy’s BirdReturns program. Using the Airbnb Model to Protect the Environment",
+      "source": "demo",
+      "score": 0.5687775611877441,
+      "image_url": "/api/images/n24_0765c4df-9090-5263-89d6-609b7c035f9d"
+    },
+    {
+      "id": "flickr8k_57422853_b5f6366081",
+      "text": "A hiker in a tent on a mountain .",
+      "source": "flickr8k",
+      "score": 0.567535400390625,
+      "image_url": "/api/images/flickr8k_57422853_b5f6366081"
+    },
+    {
+      "id": "flickr8k_2333288869_8c01e4c859",
+      "text": "a boy and a woman walk into the ocean .",
+      "source": "flickr8k",
+      "score": 0.5672752857208252,
+      "image_url": "/api/images/flickr8k_2333288869_8c01e4c859"
+    },
+    {
+      "id": "flickr8k_1220401002_3f44b1f3f7",
+      "text": "Two children are laughing in the grass .",
+      "source": "flickr8k",
+      "score": 0.5607727766036987,
+      "image_url": "/api/images/flickr8k_1220401002_3f44b1f3f7"
+    },
+    {
+      "id": "flickr8k_2073964624_52da3a0fc4",
+      "text": "A woman in a pink hat and a navy blue coat riding a bicycle .",
+      "source": "flickr8k",
+      "score": 0.5594479441642761,
+      "image_url": "/api/images/flickr8k_2073964624_52da3a0fc4"
+    },
+    {
+      "id": "flickr8k_3359530430_249f51972c",
+      "text": "A group of people watching a snowboarder perform a trick .",
+      "source": "flickr8k",
+      "score": 0.5588244795799255,
+      "image_url": "/api/images/flickr8k_3359530430_249f51972c"
+    },
+    {
+      "id": "flickr8k_2610447973_89227ff978",
+      "text": "People sit near a fire outside .",
+      "source": "flickr8k",
+      "score": 0.5532819032669067,
+      "image_url": "/api/images/flickr8k_2610447973_89227ff978"
+    },
+    {
+      "id": "flickr8k_2393264648_a280744f97",
+      "text": "A child on the beach while a woman takes pictures nearby .",
+      "source": "flickr8k",
+      "score": 0.5506956577301025,
+      "image_url": "/api/images/flickr8k_2393264648_a280744f97"
+    },
+    {
+      "id": "flickr8k_2929506802_5432054d77",
+      "text": "a boy pushes a wagon full of pumpkins .",
+      "source": "flickr8k",
+      "score": 0.5493499636650085,
+      "image_url": "/api/images/flickr8k_2929506802_5432054d77"
+    },
+    {
+      "id": "flickr8k_2901074943_041aba4607",
+      "text": "A child plays on the floor .",
+      "source": "flickr8k",
+      "score": 0.5471830368041992,
+      "image_url": "/api/images/flickr8k_2901074943_041aba4607"
+    },
+    {
+      "id": "n24_013f8125-c120-525a-89c1-e12d6ae07bc6",
+      "text": "According to RM Auctions' presale estimate, this 1948 Tucker 48 could sell for as much as $1.6 million. Weekend Auto Calendar: Pebble, Pebble Everywhere",
+      "source": "demo",
+      "score": 0.5467302799224854,
+      "image_url": "/api/images/n24_013f8125-c120-525a-89c1-e12d6ae07bc6"
+    },
+    {
+      "id": "flickr8k_1490670858_e122df2560",
+      "text": "A child on a red slide .",
+      "source": "flickr8k",
+      "score": 0.5462847352027893,
+      "image_url": "/api/images/flickr8k_1490670858_e122df2560"
+    },
+    {
+      "id": "n24_0001e992-dc11-5150-88f8-950f63d314c1",
+      "text": "At Island Pops, soursop and rum raisin ice creams are served beneath a sorbet of sorrel, the flowers steeped with cinnamon and cloves — a memory of a Caribbean Christmas. Celebrating America, Scoop by Frosty Scoop",
+      "source": "demo",
+      "score": 0.5452481508255005,
+      "image_url": "/api/images/n24_0001e992-dc11-5150-88f8-950f63d314c1"
+    },
+    {
+      "id": "n24_03abf0c4-9202-55fc-abf2-2e2f3427b322",
+      "text": "A still from a video shows Lydia Vagts, a painting conservator at the Museum of Fine Arts, Boston, with “Houses at Auvers” by van Gogh. Preserving the Past for Museum Visitors of the Future",
+      "source": "demo",
+      "score": 0.5370163321495056,
+      "image_url": "/api/images/n24_03abf0c4-9202-55fc-abf2-2e2f3427b322"
+    },
+    {
+      "id": "flickr8k_415793623_6c1225ae27",
+      "text": "A man in blue rock climbing .",
+      "source": "flickr8k",
+      "score": 0.5294033288955688,
+      "image_url": "/api/images/flickr8k_415793623_6c1225ae27"
+    },
+    {
+      "id": "flickr8k_2470486377_c3a39ccb7b",
+      "text": "A boy in a black shirt punches a yellow punching bag while a boy in a blue sweatshirt holds the bag .",
+      "source": "flickr8k",
+      "score": 0.5266627669334412,
+      "image_url": "/api/images/flickr8k_2470486377_c3a39ccb7b"
+    },
+    {
+      "id": "flickr8k_1329832826_432538d331",
+      "text": "People stand on a street corner at dusk , with a pharmacy in the background .",
+      "source": "flickr8k",
+      "score": 0.5265148878097534,
+      "image_url": "/api/images/flickr8k_1329832826_432538d331"
+    },
+    {
+      "id": "flickr8k_3167365436_c379bda282",
+      "text": "A man and a woman wearing a head covering turn the video camera on themselves .",
+      "source": "flickr8k",
+      "score": 0.519673764705658,
+      "image_url": "/api/images/flickr8k_3167365436_c379bda282"
+    },
+    {
+      "id": "flickr8k_2581066814_179d28f306",
+      "text": "A group of people who are naked and riding bikes in the streets .",
+      "source": "flickr8k",
+      "score": 0.5140827298164368,
+      "image_url": "/api/images/flickr8k_2581066814_179d28f306"
+    },
+    {
+      "id": "flickr8k_2706766641_a9df81969d",
+      "text": "A child and floor covered in white powder .",
+      "source": "flickr8k",
+      "score": 0.5131052732467651,
+      "image_url": "/api/images/flickr8k_2706766641_a9df81969d"
+    },
+    {
+      "id": "flickr8k_350443876_c9769f5734",
+      "text": "A little baby climbing up the ladder after someone .",
+      "source": "flickr8k",
+      "score": 0.5118204951286316,
+      "image_url": "/api/images/flickr8k_350443876_c9769f5734"
+    },
+    {
+      "id": "n24_004e0475-5158-5a31-b045-b22dd52f5fbd",
+      "text": "Hatch, a modern maternity shop on Bleecker Street. Millennial Moms-to-Be Don't Hide the Bump",
+      "source": "demo",
+      "score": 0.5106493234634399,
+      "image_url": "/api/images/n24_004e0475-5158-5a31-b045-b22dd52f5fbd"
+    },
+    {
+      "id": "flickr8k_3530843182_35af2c821c",
+      "text": "A couple practice different ways to wear sunglasses in front of a red car .",
+      "source": "flickr8k",
+      "score": 0.5103556513786316,
+      "image_url": "/api/images/flickr8k_3530843182_35af2c821c"
+    },
+    {
+      "id": "flickr8k_3427118504_93126c83e0",
+      "text": "A grown man and a topless girl are dancing .",
+      "source": "flickr8k",
+      "score": 0.5102308392524719,
+      "image_url": "/api/images/flickr8k_3427118504_93126c83e0"
+    },
+    {
+      "id": "n24_01dd13ff-83c5-58ce-a321-018c6ae986e5",
+      "text": "Naomi Watts at home with “Swing,” a 2011 work in graphite and ink on paper by Alison Simmons, left, and “Tumbling Boy” by Scott Avett. For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+      "source": "demo",
+      "score": 0.509432315826416,
+      "image_url": "/api/images/n24_01dd13ff-83c5-58ce-a321-018c6ae986e5"
+    },
+    {
+      "id": "flickr8k_2657484284_daa07a3a1b",
+      "text": "A kayak on the river is passing by a wire bridge that joins both banks .",
+      "source": "flickr8k",
+      "score": 0.5081475973129272,
+      "image_url": "/api/images/flickr8k_2657484284_daa07a3a1b"
+    },
+    {
+      "id": "flickr8k_3286822339_5535af6b93",
+      "text": "A busy city street with many people walking along it .",
+      "source": "flickr8k",
+      "score": 0.507951021194458,
+      "image_url": "/api/images/flickr8k_3286822339_5535af6b93"
+    },
+    {
+      "id": "flickr8k_3482062809_3b694322c4",
+      "text": "A group of tourists stand around as a lady puts her hand near the mouth of a statue .",
+      "source": "flickr8k",
+      "score": 0.5077338218688965,
+      "image_url": "/api/images/flickr8k_3482062809_3b694322c4"
+    },
+    {
+      "id": "n24_020d509f-5f3d-5715-8d16-acafa9d4a034",
+      "text": "\"Archers Shooting at a Herm\" is one of the 150 drawings by Michelangelo that will be on display this fall at the Metropolitan Museum of Art. Met Museum Plans Michelangelo Exhibition",
+      "source": "demo",
+      "score": 0.5072052478790283,
+      "image_url": "/api/images/n24_020d509f-5f3d-5715-8d16-acafa9d4a034"
+    },
+    {
+      "id": "flickr8k_480505313_2dc686e5db",
+      "text": "A couple is photographed in front of a large outdoor fountain .",
+      "source": "flickr8k",
+      "score": 0.5055321455001831,
+      "image_url": "/api/images/flickr8k_480505313_2dc686e5db"
+    },
+    {
+      "id": "flickr8k_3217620013_8b17873273",
+      "text": "A basketball player in a red uniform is holding the ball while a player in a white uniform is trying to block him .",
+      "source": "flickr8k",
+      "score": 0.5039482116699219,
+      "image_url": "/api/images/flickr8k_3217620013_8b17873273"
+    },
+    {
+      "id": "flickr8k_506367606_7cca2bba9b",
+      "text": "An oriental florist arranging flowers",
+      "source": "flickr8k",
+      "score": 0.5014289617538452,
+      "image_url": "/api/images/flickr8k_506367606_7cca2bba9b"
+    },
+    {
+      "id": "flickr8k_2228022180_9597b2a458",
+      "text": "A bunch of asian children on steps .",
+      "source": "flickr8k",
+      "score": 0.500703752040863,
+      "image_url": "/api/images/flickr8k_2228022180_9597b2a458"
+    },
+    {
+      "id": "flickr8k_2759860913_f75b39d783",
+      "text": "A man in a yellow jacket standing on a rock in front of mountains .",
+      "source": "flickr8k",
+      "score": 0.4997493028640747,
+      "image_url": "/api/images/flickr8k_2759860913_f75b39d783"
+    },
+    {
+      "id": "flickr8k_3562050678_4196a7fff3",
+      "text": "A group of people on a walkway .",
+      "source": "flickr8k",
+      "score": 0.4973968267440796,
+      "image_url": "/api/images/flickr8k_3562050678_4196a7fff3"
+    },
+    {
+      "id": "flickr8k_3694064560_467683205b",
+      "text": "a man talks to a boy .",
+      "source": "flickr8k",
+      "score": 0.4890499413013458,
+      "image_url": "/api/images/flickr8k_3694064560_467683205b"
+    },
+    {
+      "id": "n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11",
+      "text": "Mary Todd Lincoln, around 1863. Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+      "source": "demo",
+      "score": 0.4725489318370819,
+      "image_url": "/api/images/n24_00bce0e8-553b-5136-ac37-6ee9b80a5d11"
+    },
+    {
+      "id": "flickr8k_3108197858_441ff38565",
+      "text": "A group of children are raising their hands in the air .",
+      "source": "flickr8k",
+      "score": 0.4645957946777344,
+      "image_url": "/api/images/flickr8k_3108197858_441ff38565"
+    },
+    {
+      "id": "flickr8k_3042380610_c5ea61eef8",
+      "text": "A group of people are standing around a sound mixing table .",
+      "source": "flickr8k",
+      "score": 0.463260293006897,
+      "image_url": "/api/images/flickr8k_3042380610_c5ea61eef8"
+    },
+    {
+      "id": "flickr8k_3393343330_b13df4d8ec",
+      "text": "A large man sits in a military accessories store .",
+      "source": "flickr8k",
+      "score": 0.45019856095314026,
+      "image_url": "/api/images/flickr8k_3393343330_b13df4d8ec"
+    },
+    {
+      "id": "n24_0008f3ae-3f53-53e7-8439-163c0024c186",
+      "text": "Alex Mather, left, and Adam Hansmann, co-founders of the subscription-based sports news website, The Athletic, pose for a portrait in their headquarters in San Francisco in 2017. The Athletic Lays Off 8 Percent of Staff",
+      "source": "demo",
+      "score": 0.4201100468635559,
+      "image_url": "/api/images/n24_0008f3ae-3f53-53e7-8439-163c0024c186"
+    }
+  ]
+}

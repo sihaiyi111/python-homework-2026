@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+gallery_data/
+datasets/
+openclip.npz
+demo_data/images/
+demo_data/reference.npz
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.xdv
+*.fdb_latexmk
+*.fls
