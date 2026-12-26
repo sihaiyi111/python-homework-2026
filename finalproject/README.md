@@ -1,6 +1,6 @@
 # 多模态图文检索
 
-NumPy OpenCLIP 编码器 + FastAPI 网页 + 本地图库 + Matplotlib 相似度图。
+课程期末项目。在 NumPy 图文编码器上加了一个本地检索网页，可以用英文描述找图片，也可以上传图片查找已有描述。
 
 ## 报告
 
@@ -9,10 +9,9 @@ NumPy OpenCLIP 编码器 + FastAPI 网页 + 本地图库 + Matplotlib 相似度�
 - [结果图生成脚本](report/make_figures.py)
 - [网页与数据运行说明](WEB_README.md)
 
-## 先准备课程材料
+## 准备材料
 
-这是课程学生包的已完成代码和应用扩展，**不是包含模型与数据的完整独立发行包**。
-先取得课程原始 `project4-multimodal-student`，把本目录代码覆盖到该目录，保留：
+运行前需要课程原始材料 `project4-multimodal-student`。将本目录代码覆盖到学生包，保留以下文件：
 
 ```text
 openclip.npz
@@ -48,7 +47,7 @@ python -m pip install httpx
 python -B check_web.py
 ```
 
-## 已验证结果与边界
+## 测试记录
 
 - 图像、文本向量通过课程教师 FP32 参考核对。
 - 原课程十候选：文搜图 5/5、图搜文 5/5；对称损失 `1.2921942248535493e-05`，损失仅检查有限且非负。
@@ -57,7 +56,7 @@ python -B check_web.py
 - 扩展图库文字搜索、图片搜索、分数图生成功能通过；尚未统计 70 候选上的总体 Recall@K。
 - 余弦相似度不是概率；图搜文检索已有描述，不生成新描述。
 
-测试环境：Windows / Python 3.14.0 / NumPy 2.5.5 / Pillow 13.0.0 / Matplotlib 3.10.8 / FastAPI 0.168.3 / Uvicorn 0.58.0。
+原测试环境记录：Windows / Python 3.14.0 / NumPy 2.5.5 / Pillow 13.0.0 / Matplotlib 3.10.8 / FastAPI 0.168.3 / Uvicorn 0.58.0。
 
 ## 文件
 
@@ -76,7 +75,7 @@ python -B check_web.py
 Flickr8k 镜像：https://github.com/jbrownlee/Datasets/releases/tag/Flickr8k 。
 使用声明：https://github.com/jbrownlee/Datasets/blob/master/Flickr8k_Dataset.names 。
 原图版权不属于本项目；下载脚本保留来源声明，数据仅按原声明用于非商业研究或教学。
-报告写作“基于 Flickr8k 子集构建本地图库”，不将公开图片称为个人采集或标注。
+图库使用 Flickr8k 子集，图片和描述来自原数据集。
 
 课程提供权重、预处理、脚手架和参考数据。实验过程中使用 Codex 辅助概念理解、应用开发、调试及报告整理。
 
