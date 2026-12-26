@@ -1,0 +1,49 @@
+name: README check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          persist-credentials: false
+      - name: Check project documentation
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          root = Path(".")
+          required = [root / "README.md"]
+          # Every immediate directory containing Python source is a project.
+          required += [d / "README.md" for d in root.iterdir()
+                       if d.is_dir() and not d.name.startswith(".")
+                       and any(d.glob("*.py"))]
+          errors = []
+          for path in required:
+              if not path.is_file() or not path.read_text(encoding="utf-8").strip():
+                  errors.append(f"{path}: missing or empty README")
+          home = root / "README.md"
+          if home.is_file():
+              text = home.read_text(encoding="utf-8")
+              if re.search(r"待添加|待补充|TODO|TBD", text, re.I):
+                  errors.append("README.md: unfinished placeholder")
+              for doc in required[1:]:
+                  if doc.parent.name + "/" not in text:
+                      errors.append(f"README.md: missing project navigation for {doc.parent}")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"README checks passed ({len(required)} documents).")
+          PY
