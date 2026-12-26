@@ -10,6 +10,24 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent
 
 
+def resolve_image_path(raw):
+    """Resolve gallery paths saved on another machine to this project checkout."""
+    raw = str(raw)
+    original = Path(raw)
+    if original.exists():
+        return str(original)
+    if not original.is_absolute() and (ROOT / original).exists():
+        return str(ROOT / original)
+    normalized = raw.replace('\\', '/')
+    for marker in ('demo_data/', 'datasets/', 'gallery_data/'):
+        index = normalized.find(marker)
+        if index >= 0:
+            candidate = ROOT / normalized[index:]
+            if candidate.exists():
+                return str(candidate)
+    return raw
+
+
 class Gallery:
     def __init__(self, model, directory=None):
         self.model = model
@@ -20,6 +38,8 @@ class Gallery:
         if self.path.exists():
             with np.load(self.path, allow_pickle=False) as data:
                 self.rows = json.loads(str(data['records']))
+                for row in self.rows:
+                    row['img'] = resolve_image_path(row['img'])
                 self.images = data['images']
                 self.texts = data['texts']
         else:
