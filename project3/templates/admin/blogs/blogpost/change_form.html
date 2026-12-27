@@ -1,0 +1,20 @@
+{% extends "admin/change_form.html" %}
+{% load static %}
+{% block after_field_sets %}
+{{ block.super }}
+{% if has_change_permission or has_add_permission %}
+<template id="picture-tools">{% include 'blogs/tools.html' %}</template>
+<script>
+const textField = document.querySelector('#id_text');
+if (textField) {
+    const tools = document.querySelector('#picture-tools').content;
+    tools.querySelector('script').remove();
+    textField.after(tools);
+    const editor = document.createElement('script');
+    editor.src = "{% static 'editor.js' %}";
+    document.body.append(editor);
+}
+</script>
+<link rel="stylesheet" href="{% static 'admin-editor.css' %}">
+{% endif %}
+{% endblock %}

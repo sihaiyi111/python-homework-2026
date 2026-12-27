@@ -1,0 +1,11 @@
+
+.form-row.field-text .flex-container {display:block}
+#tools {padding:12px 0;clear:both}
+#feedback {margin-left:12px}
+#story {max-width:780px}
+#story textarea {width:100%;box-sizing:border-box;min-height:60px;line-height:1.7}
+#story textarea:only-child {min-height:240px}
+#story figure {margin:12px auto;text-align:center}
+#story img {display:block;max-width:100%;max-height:340px;margin:10px auto}
+#story input {width:60%}
+#tools button,#story button {cursor:pointer;padding:8px;background:var(--button-bg);color:var(--button-fg);border:0;border-radius:4px}

@@ -1,0 +1,7 @@
+{% load static %}
+<div id="tools" hidden>
+<button type="button" id="insert">＋ 插入图片</button>
+<input type="file" hidden id="picture" accept="image/png,image/jpeg,image/webp">
+<span role="status" id="feedback">也可以直接粘贴截图</span></div>
+<div id="story" data-upload="{% url 'blogs:upload_image' %}"></div>
+<script src="{% static 'editor.js' %}" defer></script>

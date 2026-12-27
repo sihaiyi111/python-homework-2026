@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#576c49"/>
+  <rect x="5" y="5" width="54" height="54" fill="none" stroke="#f4f1e8" stroke-width="1.5"/>
+  <text x="32" y="39" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#f4f1e8">SHY</text>
+  <rect x="48" y="48" width="11" height="11" fill="#ff4d24"/>
+</svg>

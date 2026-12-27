@@ -1,0 +1,1 @@
+{% extends 'blogs/base.html' %}{% block title %}无权编辑 — SHY 的博客{% endblock %}{% block content %}<div class="login-card"><p class="eyebrow">403 / ACCESS DENIED</p><h1>这篇文章由其他作者管理</h1><p class="help-text">只有文章作者可以修改内容，你的修改未被保存。</p><a class="blog-button" href="{% url 'blogs:home' %}">返回全部文章</a></div>{% endblock %}
