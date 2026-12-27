@@ -14,7 +14,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe manage.py runserver
 ~~~
 
-打开 [首页](http://127.0.0.1:8000/) 和 [管理后台](http://127.0.0.1:8000/admin/)。本地数据库和作者上传的图片不随仓库分发。首次启动后用超级用户在后台添加两篇短文，再创建一个普通用户。需要六篇项目示例时，另开终端运行以下命令，将 USERNAME 换成已创建的用户名。
+打开 [首页](http://127.0.0.1:8000/) 和 [管理后台](http://127.0.0.1:8000/admin/)。仓库提供 8 篇中英文稿件及其引用的 10 张图片。导入命令将配图复制到 media 目录，并跳过同一作者已有的同名文章。首次启动后用超级用户在后台添加两篇短文，再创建一个普通用户。需要导入六篇项目记录和两篇随笔时，另开终端运行以下命令，将 USERNAME 换成已创建的用户名。
 
 ~~~powershell
 .\.venv\Scripts\python.exe manage.py import_portfolio --owner USERNAME

@@ -1,32 +1,90 @@
-{
-  "aeria": {
-    "title": "东京，傍晚六点零九分 · AERIA",
-    "text": "截图上写着，东京，九度，小毛毛雨。\n\n左边那一栏其实已经把天气讲完了。我偏要在旁边盖一大堆楼，给楼开窗，挑几扇把灯点亮，再让雨从灯前面落下来。\n\n要是你去过东京，大概一栋也认不出来。这些楼都是我用程序排的，城市名和经纬度定下来，楼就有了固定的位置。下回再来，你还可以找到上回亮着灯的那扇窗。\n\n雨倒是有来处的。AERIA 从 Open-Meteo 取当地的雨雪和云量。拉远了看，裹着整颗地球的那层云是一张贴图。偶尔连不上，就先翻上次存下来的天气，连存货也没有，才换成标着 DEMO 的演示画面。\n\n我喜欢这张图，还有个很小的缘故。右下角的钟走到六点零九分，深圳才五点零九分。\n\n在深圳坐着，提前去东京看了一会儿天黑。",
-    "github_url": ""
+[
+  {
+    "title": "一枚「咪」字印",
+    "title_en": "A Seal Carved with the Character 咪",
+    "text": "单写一个「咪」字，我总觉得底下还该有一个。平常叫猫，哪有只叫一声咪的。\n\n\n\n见过一枚印，偏偏就刻了这一个字。印面有点像猫嘴，又有点像爪子挠过。说像猫嘴的时候，怎么看都是猫嘴。隔一会儿再看，那几道爪印又出来了。\n\n\n\n这枚印要是给我用，盖完一下，怕是还得在旁边再盖一下。",
+    "text_en": "Whenever I see 咪 on its own, I half expect another one to follow. When you call a cat in Chinese, you usually say “mī mī.”\n\n\n\nI once saw a seal with just the one character carved into it. The impression looked a bit like a cat’s mouth, though you could also make out a few scratches from a paw. Once I’d seen the mouth I couldn’t see anything else. A little later the scratches came back.\n\n\n\nIf I had that seal, I’d want to stamp it twice, one impression right beside the other.",
+    "category": "journal",
+    "github_url": "",
+    "demo_url": "",
+    "cover_image": "",
+    "uploaded_cover": ""
   },
-  "face": {
+  {
+    "title": "改了个标题",
+    "title_en": "A Shorter Title",
+    "text": "这篇文章的第一个标题是《给作品集加一个可以改标题的地方》。现在读起来还有点费劲。\n\n\n\n以前我把项目介绍写在 HTML 里，自己改起来倒也方便。只是写着写着，很容易顺手去调旁边那个按钮的位置。\n\n\n\n这学期做 Django 作业，给文章单独做了个编辑页。要试的有两件事。第一件我自己就能试，改个标题，点保存，再从原来的地址进来，看标题变了没有。第二件得换个账号。别人看我的文章，底下没有编辑按钮，万一他知道编辑页的地址呢？\n\n\n\n这篇文章的地址是 /posts/2/，后面添上 edit/ 就是了，猜起来很容易。\n\n\n\n所以服务器还得查一遍这篇文章是谁写的。登录了别人的账号，地址输对了也只会收到 403。",
+    "text_en": "The first title I gave this post was “Adding a Place to Edit Titles to My Portfolio.” It’s a bit of a mouthful even now.\n\n\n\nI used to write my project descriptions directly in HTML. Editing them was easy enough, though I’d often find myself nudging a button around instead of finishing a sentence.\n\n\n\nFor a Django assignment this semester I built a separate editor. I had two things to check. I could do the first one myself. Change the title, save it and open the old link to see if the new title showed up. For the second I needed another account. Other readers don’t see an edit button, but what if they know the address?\n\n\n\nThis post lives at /posts/2/. Add edit/ to the end and you’re there. It’s an easy guess.\n\n\n\nSo the server also checks who wrote the post. Sign in with somebody else’s account and the right address still gets you a 403.",
+    "category": "journal",
+    "github_url": "",
+    "demo_url": "",
+    "cover_image": "",
+    "uploaded_cover": ""
+  },
+  {
+    "title": "东京，傍晚六点零九分",
+    "title_en": "Tokyo, 6:09 p.m.",
+    "text": "东京那天下的是小毛毛雨。天气代码分得很细，毛毛雨就有三种，小毛毛雨、毛毛雨、浓毛毛雨。写在代码里，挨着看还好，单拎出一个「小毛毛雨」放在东京旁边，读起来有点绕口。\n\n![东京，12 月 9 日，下午六点零九分。](/media/inline/da34e2260e91460eb3334a6ae4218967.webp)\n\n图上报的降水量是 0.1 毫米。要是把雨量按比例换成屏幕上的雨丝，这点雨恐怕看不清。我给毛毛雨设了个下限，所以图里看着雨还挺大。左边从七点排到十一点，底下五朵下雨的云，气温从九度降到八度。\n\n这是我写的一个看天气的网页，叫 AERIA。天气从 Open-Meteo 取，楼是程序临时排的。图里这几条街，在东京都找不到。\n\n排楼的时候要用到随机数。有个不大方便的地方，假如每回都重新抽一次，去北京看一眼天气，再回东京，整条街就换了。我把城市名和经纬度拿来做随机数的种子。这样来回切几次，高楼还是那几幢，楼下的空地也还在。\n\n窗户我画得很省事，拿一面墙横竖分成许多小格，在每格中间留个长方块。到了晚上，有些亮白灯，有些亮黄灯，还有些一直黑着。\n\n截图里看不出的是，灯也会变。盯着一幢楼看一会儿，偶尔有一扇窗暗下去，过一阵子又亮了。",
+    "text_en": "The forecast for Tokyo said 小毛毛雨. The weather codes distinguish three degrees of drizzle. In Chinese I called them 小毛毛雨, 毛毛雨 and 浓毛毛雨. They look fine in a column in the code. On its own, that first one is a bit of a mouthful, xiǎo máo máo yǔ.\n\n![Tokyo, December 9, 6:09 p.m.](/media/inline/da34e2260e91460eb3334a6ae4218967.webp)\n\nThe panel shows 0.1 mm of rain. If I drew the rain streaks in direct proportion to that figure, you'd barely see them. I set a minimum for drizzle, which is why it looks quite wet in the picture. The hourly forecast has five little rain clouds in a row, from seven to eleven. The temperature drops from nine degrees Celsius to eight.\n\nThis is AERIA, a weather site I built. The weather comes from Open-Meteo. The program lays out the buildings, so you won't find these streets in Tokyo.\n\nI use random numbers to arrange the buildings. If I started with a fresh draw every time, you could check the weather in Beijing, come back to Tokyo and find the entire street had changed. I use the city name and coordinates as the random seed. That keeps the tall buildings in place, right down to the gaps between them.\n\nFor the windows I divide each wall into a grid and put a small rectangle in the middle of each cell. At night some light up white, some yellow. Others stay dark.\n\nOne detail gets lost in a still picture. Watch a building for a while and every so often a window dims, then lights up again.",
+    "category": "project",
+    "github_url": "",
+    "demo_url": "http://123.57.68.156/",
+    "cover_image": "",
+    "uploaded_cover": "inline/9bf9126d19494210b65c60e817f56bdd.webp"
+  },
+  {
     "title": "隔着半个操场就能认出的人",
-    "text": "有些同学，隔着半个操场，光看走路的样子你就知道是他。可要说清楚他到底怎么走的，我得站起来学两步。\n\n写 Face Kit 的时候，我给电脑出的题简单多了。人走近一点，脸转过来，还允许它事先看几张照片。\n\n默认用 YuNet 找到一张脸，标出双眼、鼻尖和两个嘴角。把脸摆正，交给 SFace，最后存下来的就剩 128 个数了。下次再见，拿新的一串数和旧的逐个比余弦相似度。再多认识一个人，补几张照片就行。\n\n这里有个挺容易漏掉的情况。假设名单里只有我一个人，那无论谁来，跟他最像的都是我。\n\n所以还得划条线。连第一名都没过线，就老老实实地写「未知」。\n\n我还留了一套离线的 LBPH，靠脸上小块的明暗纹理来认人。换盏灯，两边的答案就可能不一样。更要命的是，举张打印出来的照片，摄像头也能看见一张脸。拿它做练习挺好，宿舍门还是用钥匙开吧。",
-    "github_url": "https://github.com/sihaiyi111/face-recognition-opencv"
+    "title_en": "I’d Know That Walk Across the Playing Field",
+    "text": "有些同学走在前面，离得还挺远，光看走路就知道是谁。真要我说他走路跟别人有什么不同，我说不上来，倒是可以学两步。\n\n\n\n我写的这个人脸识别程序，拿张照片就能试。封面上两个人的脸旁边各有一个数，0.21 和 0.05。看着都挺小，尤其是右边那位。\n\n\n\n往下看，左上角那三张是录入时用的照片。\n\n![左边是录入照片和陌生人测试，右边是合照识别结果和运行记录。](/media/inline/612f4e19ca654120a406e6a9cff371e8.webp)\n\n录入的时候，YuNet 找出两只眼睛、鼻尖和两个嘴角，按这五个点把脸对齐。每张脸交给 SFace，算出 128 个数存下来。左上角有三张照片，库里就有三份记录，虽然一共只来了两个人。\n\n\n\n再拿右边的合照来比。框里这张脸跟库里哪张最像，旁边就写那个人的名字。名字后面跟的是两张脸的余弦距离，越像，数越小。右边那位算出来是 0.046，框上只留两位小数，就成了 0.05。\n\n\n\n左下角那张也找得到一个最像的。库里就算只放我一个人，谁来都能找到，找到的全是我。所以我给距离划了条线，超过 0.637 就不报名字了。这一张最近也有 0.840，框里写的就是「未知」。\n\n\n\n另外还留了个用 LBPH 比局部明暗纹理的版本。换个光线，两种办法有时认出来的人不一样。拿张打印的照片对着摄像头也能认出人来，这个练习还分不清站在镜头前的是本人，还是有人举着他的照片。",
+    "text_en": "I can recognize some classmates from a long way off just by how they walk. I’d have trouble telling you what gives them away, though I could probably get up and do a passable imitation.\n\n\n\nYou can try my face recognition program with a single photo. On the cover there’s a number beside each face, 0.21 and 0.05. They both look pretty low, especially the one on the right.\n\n\n\nTo see where those numbers come from, start with the three photos at the top left.\n\n![Enrollment and the unknown face test on the left, group photo results and terminal output on the right.](/media/inline/612f4e19ca654120a406e6a9cff371e8.webp)\n\nAt enrollment, YuNet locates the eyes, the tip of the nose and both corners of the mouth. The program uses those five points to line up each face. SFace then produces 128 numbers per face. Three photos give us three records, even though only two people showed up.\n\n\n\nNow take the group photo. For each face the program looks up the closest photo on file and prints the person’s name beside the box. The number after the name is the cosine distance between the two faces. The closer the match, the smaller the number. The face on the right scored 0.046, which rounds to 0.05 on the label.\n\n\n\nThe stranger at bottom left has a closest match too. If I were the only person on file, I’d be everybody’s closest match. So I set a cutoff. Anything over 0.637 gets no name. The closest match here is still 0.840 away, hence “unknown.”\n\n\n\nI also kept a version that uses LBPH to compare local patterns of light and dark. Under different lighting the two methods sometimes disagree. The camera can pick out a face on a printout, too. This little program can’t tell whether you’re standing in front of it or someone’s holding up your picture.",
+    "category": "project",
+    "github_url": "https://github.com/sihaiyi111/face-recognition-opencv",
+    "demo_url": "",
+    "cover_image": "",
+    "uploaded_cover": "inline/a9dac71e46ad4834ad043bd79eb4a537.webp"
   },
-  "clip": {
+  {
     "title": "第五题，找到一群鸟",
-    "text": "这学期的 Python 作业里，有一道题的答案是一张照片。\n\n远处是蓝灰色的山，山脚下一排树。再往下，密密麻麻全是鸟。有几只飞得很低，跟水里的影子差一点就碰着了。\n\n这是 CLIP Lab 里第五道用文字找图的题。给程序一段英文，里面说一群迁徙途中的滨鹬正飞过一块灌了水的田。桌上摊着十张照片，让它挑一张。\n\n写这份作业的时候，我用 NumPy 一层层把模型搭起来。照片切成小块，英文拆成一小段一小段，分别送进两个编码器。等到终于可以见面，两边都成了 512 维的单位向量。\n\n然后，做个点积。\n\n前面写了那么多行，最后挑照片用的，居然是高中就学过的东西。\n\n课程给的十个例子，五次看文字找图，五次看图找文字，正确答案都排在了第一。后来我又往图库里添了 60 张 Flickr8k 的照片。现在有 70 张可挑了，至于还能答对多少，得另考一次。\n\n我倒想再出一题。把鸟的名字、迁徙和农田都删掉，只留一句「有几只差一点就碰到了自己的影子」。不知道它还找不找得到。",
-    "github_url": "https://github.com/sihaiyi111/python-homework-2026/tree/main/finalproject"
+    "title_en": "Question Five Asked Me to Find a Flock of Birds",
+    "text": "要我给封面这张照片配一句话，我大概会写「湖面上飞着一群鸟」。\n\n\n\n对照了一下 Python 作业给的英文，湖写错了。那是一块灌了水的田。鸟也有名字，叫滨鹬，英文是 dunlins。\n\n\n\n这是 CLIP Lab 的第五道文搜图。给一段英文，十张照片里挑一张。我用 NumPy 写了两个编码器，一个处理切成小块的照片，一个处理分过词的英文。最后一句话算出 512 个数，一张照片也算出 512 个数。两边都归一化以后，做十次点积，最大的那个就是程序选的照片。\n\n\n\n课程里这样的题有五道，反过来给照片挑文字也有五道，十次都挑对了。后来我又加了 60 张 Flickr8k 的照片，凑成 70 张，另搜了一句 a dog playing outside。\n\n![在 70 张照片里找一只在户外玩的小狗。](/media/inline/2cd32bbde77d4b78af19742c6636c7c0.webp)\n\n第一只狗在草地上打滚，第二只跳起来接飞盘，第三只躺在椅子底下。我本来想看看，排在椅子底下这只狗后面的还有什么。\n\n![横条越长，图文越相似。这里的分数不能当成概率。](/media/inline/57c9cfa6fb1e4bbd92f2411295923634.webp)\n\n第五名有条狗在海里游泳。第七名是成都的一只大熊猫。\n\n\n\n那十道题，出题的时候照片和说明就已经配好了。换我自己写，连湖和田都能弄错。我倒有点想拿开头写的那句话去搜一遍，看看那群滨鹬排第几。",
+    "text_en": "If I had to caption the cover photo, I’d probably write “A flock of birds flying over a lake.”\n\n\n\nI checked the caption from my Python assignment. I’d got the lake wrong. It was a flooded field. The birds had a name, too. They were dunlins.\n\n\n\nThis was the fifth text-to-image search in CLIP Lab. Given an English description, the program had to pick one photo out of ten. I wrote two encoders in NumPy. One takes patches of an image and the other takes tokens of text. Each produces a vector of 512 numbers. Once the vectors are normalized, the program computes ten dot products and picks the photo with the highest score.\n\n\n\nThere were five questions like this and five going the other way, matching pictures to text. The program got all ten right. Later I added 60 photos from Flickr8k, bringing the total to 70, and tried a search of my own, “a dog playing outside.”\n\n![Searching 70 photos for a dog playing outside.](/media/inline/2cd32bbde77d4b78af19742c6636c7c0.webp)\n\nThe first dog is rolling in the grass, the second is leaping for a Frisbee and the third is lying under a chair. I wanted to see what had finished behind the dog under the chair.\n\n![Longer bars indicate greater similarity. These scores are not probabilities.](/media/inline/57c9cfa6fb1e4bbd92f2411295923634.webp)\n\nIn fifth place there’s a dog swimming in the ocean. In seventh there’s a giant panda in Chengdu.\n\n\n\nFor the ten questions in the assignment, somebody had already paired each photo with a caption. Left to my own devices, I couldn’t even tell a field from a lake. I’m curious where the dunlins would come in if I searched for that first sentence of mine.",
+    "category": "project",
+    "github_url": "https://github.com/sihaiyi111/python-homework-2026/tree/main/finalproject",
+    "demo_url": "http://123.57.68.156:8001/",
+    "cover_image": "",
+    "uploaded_cover": "inline/e01c24ced01d4e138933bbd603f39c07.webp"
   },
-  "pixel": {
+  {
     "title": "如果把一张晚霞拼成大海",
-    "text": "给你一张晚霞的照片，一把剪刀，想办法拼出一片海。可以剪得很碎很碎，碎到每一小片只剩一个像素。不能拿笔添颜色，也不许偷偷丢掉哪一片。\n\n这就是我给 Pixel Morph 定的规矩。\n\n起初想得很简单，海的这个位置缺什么颜色，就去晚霞里找最像的那一点。可这么一来，原先好好挨在一起的一道云边，转眼就散得到处都是。于是我先让大块和大块配对，再一点点往小了分。\n\n动图放到一半的时候最好看。上一张图已经认不出来了，下一张还没露面，满屏的颜色都在赶路。\n\n程序里有个「复制填充」的选项，嫌有些地方太暗，可以让同一个像素多跑几趟。玩上面那个游戏的时候，记得关掉它。\n\n要是给的那张晚霞里一丁点蓝都没有呢？\n\n那就拼一片橘子色的海好了。",
-    "github_url": "https://github.com/sihaiyi111/pixel-morph"
+    "title_en": "Making a Sea Out of a Sunset",
+    "text": "这两张图放在一起有点不相干。一张是只橘猫，窝在黑桶里。另一张是艘飞船，底下还有几只羊。\n\n\n\n我想拿猫那张照片里的像素拼出这艘飞船。船身上大片的铁锈倒好办，猫背上有的是这个颜色。草地占了那么大一块，怎么看也凑不出那么多绿来。\n\n![左上是橘猫，右上是目标图。先看右下角的半成品，再看左下角。](/media/inline/3f873135e26a473c854226d1d4f88934.webp)\n\n做动图的时候，我先把两张图裁到一样大。猫这边的一小块，在飞船那边找个合适的位置搬过去。起初一块有 16 × 16 个像素，配好了再分成四块，各自去找位置。默认分到 2 × 2 就停。这样原来挨在一起的四个像素还能留在一块儿。\n\n\n\n四格图要倒着看下半截。右下角还在搬，左下角已经搬完了。关掉「复制填充」，桶里有多少黑，到了飞船那边就还得用掉多少黑。开了以后，暗处不够填，可以从别处再借一份。\n\n![静态图。颜色取自橘猫的照片，同一个像素可以重复用。](/media/inline/a034855c60b94ff395213732e1b40bdc.webp)\n\n这一张单独的大图是另外做的。照着飞船原画，缺什么颜色就去猫的照片里挑一个最接近的，挑过的下回还能用。这样一来，猫身上哪怕只有一点点白，也够拿去铺一大片云。两张成品放在一起，天差得最多。\n\n\n\n我还想试试把一张晚霞拼成海。这回想用动图的做法，挑一张太阳快落完了、连天边都找不出一点蓝的晚霞。",
+    "text_en": "An unlikely pair of pictures. A ginger cat curled up in a black bucket, and a spaceship with a few sheep grazing below it.\n\n\n\nI wanted to build the ship out of the pixels in the cat photo. There was plenty of rust on the hull, and the cat had just the color for it along its back. I couldn’t see where I was going to find enough green for all that grass.\n\n![Top left, the cat. Top right, the target. Bottom right, halfway through. Bottom left, the result.](/media/inline/3f873135e26a473c854226d1d4f88934.webp)\n\nFor the animation I first get the two pictures to the same size. Each little patch of the cat photo gets a destination in the picture of the ship. I start with blocks of 16 by 16 pixels. Once they’re matched, I split each into four and match the smaller blocks within them. By default I stop at two by two, so at least four neighboring pixels get to stay together.\n\n\n\nRead the bottom row from right to left. On the right the blocks are still moving. On the left they’ve arrived. With the extra fill option off, every bit of black in the bucket has to go somewhere in the picture of the ship. Turn it on and the program can reuse pixels to fill in dark areas.\n\n![The still uses colors from the cat photo and can reuse the same pixel.](/media/inline/a034855c60b94ff395213732e1b40bdc.webp)\n\nI made this larger still a different way. For each color in the painting I look up the closest one in the cat photo. I can pick the same pixel as often as I like. Even a speck of white on the cat would be enough to paint a whole bank of clouds. The sky is where I see the biggest difference between the two versions.\n\n\n\nI’d like to try making a sea out of a sunset. I’d use the animation method for that one and pick a photo taken late enough that even the last strip of blue along the horizon was gone.",
+    "category": "project",
+    "github_url": "https://github.com/sihaiyi111/pixel-morph",
+    "demo_url": "",
+    "cover_image": "",
+    "uploaded_cover": "covers/pixel-morph-spaceship.png"
   },
-  "plugin": {
+  {
     "title": "上次聊到哪儿了来着",
-    "text": "我给项目取名字的时候挺讲究的。AERIA，Pixel Morph，听起来都还行。\n\n再看一眼这个博客在我电脑里放在哪儿。\n\n新建文件夹 (2)。\n\n好在文件夹的名字再随便，我也知道去哪儿找它。聊天记录就难说了。同一个项目分了好几次聊，有一回在调界面，有一回在改代码，过几天想接着做，只记得「上次明明说过这个」。\n\n所以我给 DSH 写了个侧栏插件，叫 Project Summaries。点开一个工作目录，跟它有关的几段对话就排到一起了。卡片上能看见最近在忙什么，也能搜项目名和会话标题，点一下就回到当时聊的地方。\n\n名字里有个 Summaries，其实连模型都没请。客户端手头有多少会话和工作区信息，它就能整理出多少。没读项目文件，也捞不回客户端没记下来的对话。\n\n写到这里才发现，我宁可专门写个插件，也没顺手给那个文件夹改个名。",
-    "github_url": ""
+    "title_en": "Where Were We Again?",
+    "text": "在我电脑上找这个博客，先点开「新建文件夹 (2)」，再点 personal-site。\n\n\n\n要找当时做博客的那段对话，就没这么容易了。有时候我只记得当时在改一个按钮，至于那天聊的第一件事是什么，后来那段对话起了个什么标题，一概想不起来。搜「按钮」也没用，标题里未必有这两个字。\n\n\n\nDSH 的侧栏里本来就有会话列表，每段会话又记着当时在哪个目录下工作。我写了个插件叫 Project Summaries，把目录相同的排在一块儿，最近聊的放前面。现在搜 personal-site 就行。嫌长，敲路径里的一截也行。\n\n\n\n点开「项目总结」，每个项目底下最多列四个话题。这个名字起得有点大，话题是从会话标题里挑出来的，没让模型把聊天记录重读一遍。插件也不用打开我的文件夹。\n\n\n\n有几类对话我没往里放。空的 New Session，已经归档的，还有子代理开的。要是翻来翻去少了一段，可以先去归档里看看。",
+    "text_en": "To find this blog on my computer, open “New Folder (2)” and then personal-site.\n\n\n\nFinding the conversation I was in when I worked on it is harder. Sometimes all I remember is moving a button. What we started out talking about that day, or what the chat ended up being called, I couldn’t tell you. Searching the titles for “button” is a long shot.\n\n\n\nThe DSH sidebar already lists my chats, and each one has a record of the directory I was working in. I wrote a plugin called Project Summaries to group them by directory, most recent first. Now I can search for personal-site. Part of the path will do, too.\n\n\n\nOpen Project Summaries and you’ll see up to four topics under each project. “Summaries” is a generous name for it. The plugin picks topics out of the chat titles without asking a model to read through the conversations. It doesn’t open the files in the directory either.\n\n\n\nI left out empty chats called “New Session,” archived chats and sessions started by subagents. If you’re hunting for a conversation that seems to have gone missing, the archive is worth a look.",
+    "category": "project",
+    "github_url": "",
+    "demo_url": "",
+    "cover_image": "",
+    "uploaded_cover": ""
   },
-  "digest": {
-    "title": "想去交换的念头，大概能持续一节课",
-    "text": "假如在公文通上刷到一所很远的大学招交换生，我大概不会先看绩点要求。\n\n我会先去查那边冬天下不下雪。\n\n等我连雪都看完了，再回来读附件。哦，还要交这么多材料。\n\n大二有一点挺好玩的。下周一在哪间教室上课，已经定了。下学期在哪座城市上课，好像还有商量的余地。\n\n不过，同一条通知来回看三遍就有点烦了。我写了个公文通 Daily，每天把新通知连着详情读一遍，按关键词分到教务、交换、竞赛、科研这几栏里。去掉重复的，存成一份 JSON，哪条分错了也方便回去改规则。\n\n有个地方我不敢偷懒。万一哪天学校网页改了版，脚本一条也没读到，总不能告诉我「今天没事」。所以出错时会记下卡在哪一步，留着上一次成功整理的那一份。\n\n至于交换那一栏，哪怕这学期一次申请都不交，我也想留着。",
-    "github_url": "https://github.com/sihaiyi111/szu-daily-briefing"
+  {
+    "title": "公文通里的交换生通知",
+    "title_en": "Universities I Know from the Campus Notice Board",
+    "text": "有的学校，名字很熟，要说在哪儿，却一点也不知道。大概是公文通里交换生的通知看多了。\n\n\n\n要是正好有空，大概会去查查它在哪儿，冬天下不下雪。看学校的照片，我比较想看宿舍到教室那段路。真去那儿上一个学期，走得最多的恐怕就是这段。至于绩点够不够，得回来点开附件再说。\n\n\n\n公文通是我们学校发通知的地方。平时上去找教务处的一条通知，常常得从头往下看一遍。过一会儿又有几条新的，刚才看到哪儿就忘了。我写了个公文通 Daily，每天把当天的通知收在一起，重复的去掉。按关键词分一下类，教务、交换、竞赛、科研、学工，各归各的。最后存下来是一份 JSON。\n\n\n\n这个小程序有时候会交白卷。一天没发通知，有可能。学校把网页改了，程序一条都没认出来，也有可能。现在碰上没读成功的日子，它就把上次那份留着，另记一笔在哪一步出了错。\n\n\n\n交换那一栏我还是愿意自己慢慢翻。光看标题，有时连学校在哪个国家都猜不着。",
+    "text_en": "I recognize the names of a few universities I couldn’t place on a map. I think I’ve seen them too often in the exchange listings on Gongwentong, our campus notice board.\n\n\n\nIf I had a little time I’d probably look up where the university was and whether it snowed there in winter. The picture I’d want to see is the walk from the dorms to the classrooms. If I spent a semester there, I’d probably see more of that stretch of road than any other. I’d have to go back and open the attachment to see if my grades were good enough.\n\n\n\nUsually I’m on Gongwentong looking for a particular notice from the academic affairs office. I’ll work my way down the list, come back a little later and lose my place because a few new notices have appeared at the top. I wrote Gongwentong Daily to collect each day’s notices and remove duplicates. It looks for keywords in the titles and text to sort notices into categories like academic affairs, exchanges, competitions, research and student affairs. The result is a JSON file.\n\n\n\nSometimes the program comes back empty-handed. Maybe nobody posted anything that day. Or maybe the university changed the page and the program couldn’t recognize a single entry. When a run fails now, it keeps the last good copy and makes a note of where it got stuck.\n\n\n\nI still like to take my time over the exchange listings. Sometimes the name of a university gives me no clue what country it’s in.",
+    "category": "project",
+    "github_url": "https://github.com/sihaiyi111/szu-daily-briefing",
+    "demo_url": "",
+    "cover_image": "",
+    "uploaded_cover": ""
   }
-}
+]
