@@ -4,6 +4,7 @@
 | --- | --- |
 | [project1/](project1/) | NumPy 实现 OpenCLIP 图像编码器 |
 | [project2/](project2/) | Iris 分类结果可视化和训练状态动画 |
+| [project3/](project3/) | Django 个人博客：文章发布、图片上传和作者权限 |
 | [finalproject/](finalproject/) | 图文检索、网页演示和实验报告 |
 
 每个项目的运行步骤在对应目录的 README 中，依赖分别安装。
